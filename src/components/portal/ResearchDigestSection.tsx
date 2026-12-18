@@ -109,13 +109,13 @@ export function ResearchDigestSection({
                         {article.specialty}
                       </span>
 
-                      {/* Data Point 2: 2-line Headline (smooth color shift, no noisy underline) */}
+                      {/* Data Point 2: Clean 3-line max Headline (no mid-word ellipsis) */}
                       <button
                         type="button"
                         onClick={() => onOpenArticle(article.id)}
                         className="mt-2 block w-full cursor-pointer text-left focus:outline-none"
                       >
-                        <h3 className="font-editorial line-clamp-2 text-[1.22rem] leading-[1.28] font-semibold tracking-[-0.012em] text-[#0F172A] transition-colors duration-150 group-hover:text-[#0B4F6C]">
+                        <h3 className="font-editorial line-clamp-3 text-[1.18rem] leading-[1.28] font-semibold tracking-[-0.012em] text-[#0F172A] transition-colors duration-150 group-hover:text-[#0B4F6C]">
                           {article.title}
                         </h3>
                       </button>
@@ -123,11 +123,11 @@ export function ResearchDigestSection({
 
                     {/* Data Point 3: Author / Read Time + Subtle Bookmark Icon */}
                     <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#E2E8F0] pt-4">
-                      <span className="truncate text-xs text-[#64748B]">
+                      <span className="text-[11.5px] leading-snug text-[#64748B]">
                         <span className="font-medium text-[#0F172A]">
                           {article.author.name}, {article.author.credentials}
                         </span>{" "}
-                        • <span className="tabular-nums">{article.readTimeMinutes} min read</span>
+                        • <span className="tabular-nums whitespace-nowrap">{article.readTimeMinutes} min read</span>
                       </span>
 
                       <button

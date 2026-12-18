@@ -32,7 +32,7 @@ export function AlertTicker({ alerts, onSelectArticle }: AlertTickerProps) {
             isPaused ? "ticker-paused" : ""
           }`}
         >
-          <div className="animate-ticker items-center gap-8">
+          <div className="animate-ticker items-center gap-8 pr-16">
             {[...alerts, ...alerts].map((alert, idx) => (
               <button
                 key={`${alert.id}-${idx}`}
@@ -58,6 +58,11 @@ export function AlertTicker({ alerts, onSelectArticle }: AlertTickerProps) {
               </button>
             ))}
           </div>
+          {/* Right-edge horizontal fade mask */}
+          <div
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#072B3B] via-[#072B3B]/80 to-transparent"
+            aria-hidden="true"
+          />
         </div>
 
         <div className="flex shrink-0 items-center gap-1 pl-2">

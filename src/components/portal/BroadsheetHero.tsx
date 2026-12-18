@@ -25,7 +25,7 @@ export function BroadsheetHero({
       className="border-b border-[#E2E8F0] bg-white"
       aria-label="Featured clinical headline and today's quick briefs"
     >
-      <div className="mx-auto max-w-[1240px] px-4 pt-6 pb-10 sm:px-8 lg:pt-8 lg:pb-12">
+      <div className="mx-auto max-w-[1240px] px-4 pt-5 pb-8 sm:px-8 lg:pt-6 lg:pb-10">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.85fr_1fr] lg:gap-12">
           {/* LEFT (65%): One Clear Lead Story */}
           <article className="group flex flex-col">
@@ -34,7 +34,7 @@ export function BroadsheetHero({
               onClick={() => onOpenArticle(leadArticle.id)}
               className="block w-full cursor-pointer text-left focus:outline-none"
             >
-              <div className="mb-4 aspect-[16/9] max-h-[340px] w-full overflow-hidden rounded-[12px] bg-[#F1F5F9]">
+              <div className="mb-3.5 aspect-[16/9] max-h-[290px] w-full overflow-hidden rounded-[12px] bg-[#F1F5F9] sm:max-h-[305px]">
                 <img
                   src={leadArticle.image}
                   alt={leadArticle.imageAlt}
@@ -42,7 +42,7 @@ export function BroadsheetHero({
                 />
               </div>
 
-              <div className="mb-2.5 flex items-center gap-2 text-[11px] font-bold tracking-[0.1em] uppercase text-[#0B4F6C]">
+              <div className="mb-2 flex items-center gap-2 text-[11px] font-bold tracking-[0.1em] uppercase text-[#0B4F6C]">
                 <span>{leadArticle.specialty}</span>
                 <span className="text-[#CBD5E1]" aria-hidden="true">
                   •
@@ -52,11 +52,11 @@ export function BroadsheetHero({
                 </span>
               </div>
 
-              <h1 className="font-editorial text-[1.75rem] leading-[1.14] font-semibold tracking-[-0.02em] text-[#0F172A] transition-colors duration-200 group-hover:text-[#0B4F6C] sm:text-[2.1rem] lg:text-[2.25rem]">
+              <h1 className="font-editorial text-[1.65rem] leading-[1.14] font-semibold tracking-[-0.02em] text-[#0F172A] transition-colors duration-200 group-hover:text-[#0B4F6C] sm:text-[2rem] lg:text-[2.15rem]">
                 {leadArticle.title}
               </h1>
 
-              <p className="mt-2.5 line-clamp-2 text-[15px] leading-[1.55] text-[#475569]">
+              <p className="mt-2 text-[14.5px] leading-[1.55] text-[#475569]">
                 {leadArticle.deck}
               </p>
             </button>
@@ -119,7 +119,7 @@ export function BroadsheetHero({
                   <span className="text-[10.5px] font-bold tracking-[0.1em] uppercase text-[#0B4F6C]">
                     {item.specialty}
                   </span>
-                  <h3 className="font-editorial mt-1.5 line-clamp-2 text-[1.06rem] leading-[1.3] font-semibold text-[#0F172A] transition-colors duration-150 group-hover:text-[#0B4F6C]">
+                  <h3 className="font-editorial mt-1.5 text-[1.04rem] leading-[1.3] font-semibold text-[#0F172A] transition-colors duration-150 group-hover:text-[#0B4F6C]">
                     {item.headline}
                   </h3>
                   <span className="tabular-nums mt-1.5 text-[11.5px] font-medium text-[#64748B]">

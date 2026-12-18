@@ -65,7 +65,7 @@ export const ARTICLES: MedicalArticle[] = [
     id: "art-cardiology-glp1-cvot",
     title:
       "FDA Expands GLP-1 Receptor Agonist Label After 5-Year SELECT-EXTEND Trial Confirms 24% Reduction in Cardiovascular Death",
-    deck: "Long-term post-hoc extension data demonstrate sustained suppression of major adverse cardiovascular events independent of baseline HbA1c or weight-loss magnitude. Interventional cardiologists and primary care teams must recalibrate secondary prevention protocols immediately.",
+    deck: "Five-year SELECT-EXTEND data confirm sustained suppression of MACE independent of baseline HbA1c, prompting immediate secondary prevention updates.",
     specialty: "Cardiology",
     badge: "BREAKING",
     sourceTag: "Source: NEJM",
@@ -881,7 +881,7 @@ export const CLINICAL_BRIEFINGS: ClinicalBriefing[] = [
     format: "PODCAST",
     duration: "2:14",
     title: "2-Min Morning Rounds: SELECT-EXTEND Label Expansion & Renal Outcomes",
-    speaker: "Dr. Marcus Vance, MD, PhD & Dr. Arthur Pendelton, MD",
+    speaker: "Dr. Marcus Vance, MD, PhD",
     specialty: "Cardiology",
     summary:
       "A rapid bedside synthesis of the 5-year non-diabetic semaglutide CVOT readout, early hs-CRP anti-inflammatory divergence, and practical payer documentation.",
@@ -896,8 +896,8 @@ export const CLINICAL_BRIEFINGS: ClinicalBriefing[] = [
     id: "brief-2",
     format: "VIDEO BRIEFING",
     duration: "6:40",
-    title: "Thoracic Oncology Update: Dual-Payload ADCs in First-Line HER2-Mutant NSCLC",
-    speaker: "Dr. Priya Ramanathan, MD, FASCO",
+    title: "Thoracic Oncology Update: Dual-Payload ADCs in HER2-Mutant NSCLC",
+    speaker: "Dr. Priya Ramanathan, MD",
     specialty: "Oncology",
     summary:
       "Examining DESTINY-Lung06 PFS curves, intracranial response rates, and updated Q9-week pulmonary toxicity surveillance protocols.",
@@ -913,7 +913,7 @@ export const CLINICAL_BRIEFINGS: ClinicalBriefing[] = [
     format: "VIDEO BRIEFING",
     duration: "4:55",
     title: "Neurology Grand Rounds: Deploying Plasma p-tau217 in Outpatient Clinics",
-    speaker: "Dr. Julian Vance-Okafor, MD, FAAN",
+    speaker: "Dr. Julian Vance-Okafor, MD",
     specialty: "Neurology",
     summary:
       "How dual-cutoff blood biomarkers eliminate 68% of unnecessary amyloid PET scans while identifying true candidates for anti-amyloid mAbs.",
@@ -929,7 +929,7 @@ export const CLINICAL_BRIEFINGS: ClinicalBriefing[] = [
     format: "PODCAST",
     duration: "3:28",
     title: "IDSA Rapid Stewardship: 4-Hour Phenotypic AST & Carbapenem De-Escalation",
-    speaker: "Dr. Mei-Lin Takahashi, MD, FIDSA",
+    speaker: "Dr. Mei-Lin Takahashi, MD",
     specialty: "Infectious Disease",
     summary:
       "ICU trial evidence showing microfluidic direct-from-blood-culture susceptibility cuts meropenem days of therapy by 31%.",
