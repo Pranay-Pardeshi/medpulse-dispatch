@@ -4,36 +4,35 @@
 @theme inline {
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
   --font-editorial: "Newsreader", Georgia, "Times New Roman", serif;
-  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --color-paper: #FAFBFD;
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --color-canvas: #F8FAFD;
   --color-surface: #FFFFFF;
+  --color-obsidian: #0B111A;
   --color-ink: #0F172A;
-  --color-clinical-gray: #475569;
-  --color-medical-navy: #0B4F6C;
-  --color-medical-navy-dark: #07374C;
-  --color-alert-crimson: #B91C1C;
+  --color-muted: #475569;
+  --color-navy-accent: #0B4F6C;
   --color-hairline: #E2E8F0;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #FAFBFD;
+    background-color: #F8FAFD;
     color: #0F172A;
-    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
     margin: 0;
-    background-color: #FAFBFD;
+    background-color: #F8FAFD;
     color: #0F172A;
     overflow-x: clip;
   }
 
   * {
-    border-color: #E2E8F0;
+    border-color: rgba(226, 232, 240, 0.85);
   }
 }
 
@@ -46,71 +45,67 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Slim breaking ticker */
-@keyframes ticker-marquee {
-  0% {
-    transform: translateX(0);
+/* Smooth glassmorphic surfaces */
+.glass-surface {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.glass-dark {
+  background: rgba(11, 17, 26, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.glass-card-soft {
+  background: linear-gradient(180deg, rgba(247, 250, 254, 0.96) 0%, rgba(241, 246, 252, 0.9) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 32px -14px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Editorial drop cap for Article Reader View 2 */
+.editorial-dropcap::first-letter {
+  font-family: "Newsreader", Georgia, serif;
+  float: left;
+  font-size: 3.75rem;
+  line-height: 0.85;
+  font-weight: 600;
+  padding-right: 0.65rem;
+  padding-top: 0.25rem;
+  color: #0B111A;
+}
+
+/* Waveform bars animation for 3-Min Morning Brief player */
+@keyframes eq-bar {
+  0%, 100% {
+    transform: scaleY(0.35);
   }
-  100% {
-    transform: translateX(-50%);
+  50% {
+    transform: scaleY(1);
   }
 }
 
-.animate-ticker {
-  display: flex;
-  width: max-content;
-  animation: ticker-marquee 52s linear infinite;
-}
+.animate-eq-1 { animation: eq-bar 0.8s ease-in-out infinite; }
+.animate-eq-2 { animation: eq-bar 0.65s ease-in-out 0.15s infinite; }
+.animate-eq-3 { animation: eq-bar 0.9s ease-in-out 0.3s infinite; }
+.animate-eq-4 { animation: eq-bar 0.7s ease-in-out 0.1s infinite; }
 
-.ticker-container:hover .animate-ticker,
-.ticker-paused .animate-ticker {
-  animation-play-state: paused;
-}
-
-/* Crisp drawer & modal entrance */
-@keyframes panel-slide-in {
+/* View transition */
+@keyframes view-enter {
   from {
     opacity: 0;
-    transform: translateX(24px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
-    transform: translateX(0);
+    transform: translateY(0);
   }
 }
 
-@keyframes modal-fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.99);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.animate-drawer-in {
-  animation: panel-slide-in 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.animate-modal-in {
-  animation: modal-fade-up 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-/* Editorial scrollbars */
-.editorial-scroll::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-.editorial-scroll::-webkit-scrollbar-track {
-  background: #FAFBFD;
-}
-
-.editorial-scroll::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
-  border-radius: 9999px;
+.animate-view-enter {
+  animation: view-enter 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -125,9 +120,11 @@
   html {
     scroll-behavior: auto;
   }
-  .animate-ticker,
-  .animate-drawer-in,
-  .animate-modal-in {
+  .animate-eq-1,
+  .animate-eq-2,
+  .animate-eq-3,
+  .animate-eq-4,
+  .animate-view-enter {
     animation: none;
   }
 }
